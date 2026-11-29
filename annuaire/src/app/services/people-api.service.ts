@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Service, inject, signal, computed } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { Person, PersonResponse } from '../models/persons.model';
-
+import { NewPerson } from '../models/persons.model';
 @Service()
 export class PeopleApiService {
   private readonly http = inject(HttpClient);
@@ -26,5 +26,19 @@ export class PeopleApiService {
     } finally {
       this.loading.set(false);
     }
+  }
+  add(person: NewPerson): void {
+    const newContact: Person = {
+      ...person,
+      login: { uuid: crypto.randomUUID() },
+      phone: '',
+      picture: {
+        thumbnail: person.picture.thumbnail,
+        large: person.picture.thumbnail,
+        medium: person.picture.thumbnail,
+      },
+      location: { state: '', city: person.location.city },
+    };
+    this.people.update((list) => [...list, newContact]);
   }
 }

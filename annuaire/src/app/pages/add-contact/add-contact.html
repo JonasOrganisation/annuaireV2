@@ -1,0 +1,61 @@
+<section>
+  <p>Ajouter un contact!</p>
+  <form [formRoot]="personForm">
+    <div class="form-field">
+      <label for="gender">Genre</label>
+      <select id="gender" aria-required="true" autocomplete="sex" [formField]="personForm.gender">
+        <option value="" selected>-- Sélectionnez --</option>
+        <option value="female">Femme</option>
+        <option value="male">Homme</option>
+      </select>
+      @if (personForm.gender().touched() && personForm.gender().errors()[0]; as error) {
+        <p class="error">{{ error.message }}</p>
+      }
+    </div>
+    <div class="form-field">
+      <label for="firstname">Prénom</label>
+      <input id="firstname" aria-required="true" [formField]="personForm.firstname" />
+      @if (personForm.firstname().touched() && personForm.firstname().errors()[0]; as error) {
+        <p class="error">{{ error.message }}</p>
+      }
+    </div>
+    <div class="form-field">
+      <label for="lastname">Nome de Famille</label>
+      <input id="lastname" aria-required="true" [formField]="personForm.lastname" />
+      @if (personForm.lastname().touched() && personForm.lastname().errors()[0]; as error) {
+        <p class="error">{{ error.message }}</p>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="age">Age</label>
+      <input id="age" type="number" aria-required="true" [formField]="personForm.age" />
+      @if (personForm.age().touched() && personForm.age().errors()[0]; as error) {
+        <p class="error">{{ error.message }}</p>
+      }
+    </div>
+    <div class="form-field">
+      <label for="email">Email</label>
+      <input id="email" aria-required="true" type="email" [formField]="personForm.email" />
+      @if (personForm.email().touched() && personForm.email().errors()[0]; as error) {
+        <p class="error">{{ error.message }}</p>
+      }
+    </div>
+    <div class="form-field">
+      <label for="cell">Téléphone</label>
+      <input id="cell" [formField]="personForm.cell" />
+      @if (personForm.cell().touched() && personForm.cell().errors()[0]; as error) {
+        <p class="error">{{ error.message }}</p>
+      }
+    </div>
+    <div class="form-field">
+      <label for="city">Ville</label>
+      <input id="city" aria-required="true" [formField]="personForm.city" />
+      @if (personForm.city().touched() && personForm.city().errors()[0]; as error) {
+        <p class="error">{{ error.message }}</p>
+      }
+    </div>
+    <button type="submit" class="btn_Add-product">Soumettre le produit</button>
+  </form>
+  <pre>{{ person() | json }}</pre>
+</section>
