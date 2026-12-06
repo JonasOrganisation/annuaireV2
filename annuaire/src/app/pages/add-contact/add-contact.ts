@@ -29,7 +29,6 @@ export class AddContact {
     firstname: '',
     lastname: '',
     gender: '',
-
     age: 0,
     email: '',
     cell: '',
@@ -43,12 +42,10 @@ export class AddContact {
       minLength(path.firstname, 2, { message: '2 caractères au moins.' });
       required(path.lastname, { message: 'un Nom est obligatoire' });
       minLength(path.lastname, 2, { message: '2 caractères au moins.' });
-
       required(path.age, { message: 'un Age est obligatoire' });
       required(path.email, { message: 'un Email est obligatoire' });
       email(path.email, { message: 'un Email valide est obligatoire' });
       required(path.city, { message: 'un city est obligatoire' });
-
       validate(path.age, ({ value }) =>
         Number.isInteger(value())
           ? undefined

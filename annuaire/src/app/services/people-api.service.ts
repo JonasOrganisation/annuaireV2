@@ -39,6 +39,6 @@ export class PeopleApiService {
       },
       location: { state: '', city: person.location.city },
     };
-    this.people.update((list) => [...list, newContact]);
+    this.people.update((list) => [newContact, ...list]);
   }
 }
